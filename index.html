@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ग्रामीण सेवा पोर्टल — डिजिटल बचत समूह एवं पासबुक प्रबंधन</title>
+  <meta name="description" content="ग्रामीण सेवा पोर्टल (Gramin Seva Portal) — गाँव के बचत समूहों, स्व-सहायता समूहों (SHG) और सामुदायिक समितियों के लिए पारदर्शी डिजिटल पासबुक, बचत ट्रैकिंग और मासिक ऑडिट प्लेटफॉर्म।">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f766e">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-full flex flex-col font-sans transition-colors duration-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-gradient-to-r from-teal-800 via-teal-900 to-emerald-900 text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center font-black text-xs tracking-wider shadow-inner">
+          GSP
+        </div>
+        <div>
+          <span class="font-extrabold text-sm sm:text-base tracking-wide block leading-tight">ग्रामीण सेवा पोर्टल</span>
+          <span class="text-[10px] sm:text-xs text-teal-200 font-medium block">डिजिटल बचत समूह एवं पासबुक व्यवस्था</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-5 text-xs font-bold text-teal-100">
+        <a href="#features" class="hover:text-white transition">विशेषताएँ</a>
+        <a href="#how-it-works" class="hover:text-white transition">कार्यप्रणाली</a>
+        <a href="#rules-guide" class="hover:text-white transition">समूह नियम</a>
+        <a href="#suggestions" class="hover:text-white transition">सुझाव व शिकायत</a>
+        <a href="#faq" class="hover:text-white transition">सवाल-जवाब</a>
+        <a href="contact.html" class="hover:text-white transition">संपर्क करें</a>
+      </nav>
+
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleDarkMode()" aria-label="Theme Toggle" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs backdrop-blur-sm transition" title="डार्क / लाइट मोड">🌓</button>
+        <a href="member.html" class="bg-white text-teal-900 hover:bg-teal-50 text-xs font-extrabold px-3 py-2 rounded-xl shadow transition">
+          सदस्य लॉगिन
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-teal-900 via-teal-800 to-emerald-900 text-white py-12 sm:py-16 px-4">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-5">
+          <span class="inline-flex items-center space-x-1.5 bg-white/15 border border-white/20 text-teal-100 text-[11px] font-bold px-3 py-1 rounded-full">
+            <span>🇮🇳</span>
+            <span>ग्रामीण वित्तीय पारदर्शिता के लिए डिजिटल पहल</span>
+          </span>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug tracking-tight text-white">
+            आपके गाँव के बचत समूह का पूरा हिसाब-किताब, अब <span class="text-yellow-300 underline decoration-amber-400/60 underline-offset-4">सरल और पारदर्शी</span>
+          </h1>
+
+          <p class="text-xs sm:text-sm text-teal-50/95 leading-relaxed">
+            ग्रामीण सेवा पोर्टल के माध्यम से बचत समूह (SHG) और सामुदायिक बचत समितियाँ अपनी मासिक बचत, UPI/UTR भुगतान सत्यापन, ऋण व ब्याज विवरण, बैठक उपस्थिति और मासिक ऑडिट रिपोर्ट को एक ही स्थान पर सुरक्षित और व्यवस्थित रख सकती हैं।
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <a href="member.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl shadow-lg text-center transition">
+              📘 सदस्य पासबुक खोलें (Member Login)
+            </a>
+            <a href="samuh.html" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl backdrop-blur-sm text-center transition">
+              🛡️ समूह एडमिन पोर्टल (Admin Login)
+            </a>
+          </div>
+        </div>
+
+        <!-- Portal Access Quick Card -->
+        <div class="md:col-span-5">
+          <div class="bg-white/95 dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/30 space-y-4">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h2 class="font-extrabold text-sm sm:text-base text-teal-800 dark:text-teal-300">त्वरित पोर्टल प्रवेश (Portal Access)</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">अपनी भूमिका के अनुसार नीचे दिए गए विकल्प चुनें</p>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <a href="member.html" class="block p-3.5 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 hover:border-teal-500 transition">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <span class="font-extrabold text-slate-900 dark:text-white block">1. समूह सदस्य पासबुक</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">समूह ID और पासवर्ड से अपनी बचत व रसीद देखें</span>
+                  </div>
+                  <span class="text-teal-700 dark:text-teal-300 font-black text-base">➔</span>
+                </div>
+              </a>
+
+              <a href="samuh.html" class="block p-3.5 rounded-2xl bg-teal-50 dark:bg-slate-800 border border-teal-200 dark:border-slate-700 hover:border-teal-500 transition">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <span class="font-extrabold text-slate-900 dark:text-white block">2. समूह अध्यक्ष / सचिव (Admin)</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">मासिक बचत प्रविष्टि, UTR सत्यापन व ऑडिट प्रबंधन</span>
+                  </div>
+                  <span class="text-teal-700 dark:text-teal-300 font-black text-base">➔</span>
+                </div>
+              </a>
+
+              <a href="contact.html" class="block p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-teal-500 transition">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <span class="font-extrabold text-slate-900 dark:text-white block">3. नया समूह पंजीकरण / सहायता</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">अपने गाँव के समूह को पोर्टल से जोड़ने हेतु संपर्क करें</span>
+                  </div>
+                  <span class="text-teal-700 dark:text-teal-300 font-black text-base">➔</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Highlights Strip -->
+    <section class="max-w-5xl mx-auto px-4 -mt-6 relative z-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm text-center">
+          <span class="text-xl block">📒</span>
+          <span class="font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-100 mt-1 block">डिजिटल पासबुक</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">प्रत्येक सदस्य का अलग रिकॉर्ड</span>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm text-center">
+          <span class="text-xl block">💳</span>
+          <span class="font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-100 mt-1 block">UPI / UTR सत्यापन</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">ऑनलाइन भुगतान और डिजिटल रसीद</span>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm text-center">
+          <span class="text-xl block">📊</span>
+          <span class="font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-100 mt-1 block">मासिक ऑडिट शीट</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">1-पेज प्रिंट व पारदर्शी गणना</span>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm text-center">
+          <span class="text-xl block">🗳️</span>
+          <span class="font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-100 mt-1 block">गोपनीय मतदान व चर्चा</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">समूह निर्णयों में सबकी भागीदारी</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="max-w-5xl mx-auto px-4 py-12 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 px-3 py-1 rounded-full border border-teal-200 dark:border-teal-800">
+          मुख्य सुविधाएँ
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+          बचत समूह प्रबंधन की हर आवश्यकता के लिए तैयार
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          चाहे आपका समूह केवल मासिक बचत (Savings Only) मॉडल पर चलता हो या बचत एवं ऋण (SHG Loan) मॉडल पर — दोनों के लिए स्पष्ट नियम और स्वचालित गणना उपलब्ध है।
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-lg font-bold">💰</div>
+          <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">मासिक बचत एवं विलंब शुल्क प्रबंधन</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            समूह की तय मासिक बचत राशि, जमा करने की अंतिम तारीख और देरी होने पर लागू होने वाले विलंब शुल्क (Late Fee) का स्पष्ट विवरण हर सदस्य को दिखाई देता है।
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 flex items-center justify-center text-lg font-bold">🧾</div>
+          <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">डिजिटल रसीद एवं WhatsApp शेयरिंग</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            नकद जमा या ऑनलाइन UPI/UTR सत्यापन के बाद सदस्य और एडमिन किसी भी माह की प्रमाणित डिजिटल रसीद देख सकते हैं, प्रिंट कर सकते हैं और साझा कर सकते हैं।
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center justify-center text-lg font-bold">⚖️</div>
+          <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">ऋण, ब्याज एवं गारंटर नियम</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            ऋण मॉडल वाले समूहों में मासिक ब्याज गणना, मूलधन वापसी (Part Payment) और सक्रिय गारंटर सुरक्षा नियम (गारंटर ऋण शून्य होने तक नया ऋण प्रतिबंध) स्वचालित रूप से लागू रहते हैं।
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-lg font-bold">📅</div>
+          <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">अवधि समाप्ति वितरण सूची</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            निर्धारित कार्यकाल (Tenure) पूरा होने पर पूर्ण अवधि जमा करने वाले सदस्यों को मूलधन एवं लेट-फीस पूल हिस्सा तथा अपूर्ण अवधि वाले सदस्यों को केवल उनका जमा मूलधन स्पष्ट रूप से दिखाया जाता है।
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 flex items-center justify-center text-lg font-bold">🔊</div>
+          <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">हिंदी वॉइस असिस्टेंट (Audio Passbook)</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            सदस्य एक बटन दबाकर अपनी कुल जमा बचत, शेष ऋण और वर्तमान माह की जमा स्थिति को सरल हिंदी आवाज में सुन सकते हैं।
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 flex items-center justify-center text-lg font-bold">🔒</div>
+          <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">नियम स्वीकृति एवं सेशन सुरक्षा</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            प्रत्येक सदस्य को लॉगिन करने पर समूह के अद्यतन नियम दिखाए जाते हैं और सुरक्षा की दृष्टि से 24 घंटे बाद स्वतः लॉगआउट (Auto-Logout) लागू होता है।
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="bg-white dark:bg-slate-900/70 border-y border-slate-200 dark:border-slate-800 py-12 px-4">
+      <div class="max-w-5xl mx-auto space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">पोर्टल कैसे काम करता है?</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            समूह संचालन से लेकर सदस्य पासबुक देखने तक की पूरी प्रक्रिया केवल 4 आसान चरणों में समझें:
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <span class="inline-block bg-teal-700 text-white font-black text-[11px] px-2.5 py-0.5 rounded-full">चरण 1</span>
+            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">समूह नीति सेट-अप</h3>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+              समूह एडमिन मासिक बचत राशि, अंतिम तिथि, लेट फीस, अवधि (वर्ष/माह) और समूह की UPI ID निर्धारित करते हैं।
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <span class="inline-block bg-teal-700 text-white font-black text-[11px] px-2.5 py-0.5 rounded-full">चरण 2</span>
+            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">सदस्य पंजीकरण एवं लॉगिन</h3>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+              सदस्यों को उनकी समूह ID और पासवर्ड प्राप्त होता है। पहली बार लॉगिन करने पर सदस्य समूह के नियम पढ़कर सहमति (OK) देते हैं।
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <span class="inline-block bg-teal-700 text-white font-black text-[11px] px-2.5 py-0.5 rounded-full">चरण 3</span>
+            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">मासिक बचत एवं UTR जमा</h3>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+              सदस्य नकद जमा कर सकते हैं या समूह QR/UPI से भुगतान करके 12-अंकों का UTR नंबर दर्ज कर सकते हैं।
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <span class="inline-block bg-teal-700 text-white font-black text-[11px] px-2.5 py-0.5 rounded-full">चरण 4</span>
+            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">सत्यापन एवं मासिक ऑडिट</h3>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+              एडमिन द्वारा UTR मिलान व स्वीकृति के बाद पासबुक तुरंत अपडेट हो जाती है और माह-वार ऑडिट शीट तैयार रहती है।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules & Governance Guide -->
+    <section id="rules-guide" class="max-w-5xl mx-auto px-4 py-12 space-y-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-extrabold text-teal-700 dark:text-teal-400 uppercase tracking-wider">पारदर्शी संचालन मार्गदर्शिका</span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            आदर्श बचत समूह के सामान्य नियम एवं अनुशासन
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <h3 class="font-extrabold text-slate-900 dark:text-white">1. समयबद्ध मासिक बचत</h3>
+            <p>
+              प्रत्येक सदस्य को हर महीने निर्धारित अंतिम तारीख तक अपनी नियमित बचत राशि जमा करनी होती है। समय पर जमा करने से समूह का कोष मजबूत रहता है और अनावश्यक विलंब शुल्क से बचाव होता है।
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <h3 class="font-extrabold text-slate-900 dark:text-white">2. ऑनलाइन भुगतान व UTR प्रमाण</h3>
+            <p>
+              डिजिटल माध्यम (UPI) से भुगतान करते समय केवल समूह की अधिकृत UPI ID का ही उपयोग करें और भुगतान के तुरंत बाद सही UTR/Reference नंबर दर्ज करें ताकि मिलान में देरी न हो।
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <h3 class="font-extrabold text-slate-900 dark:text-white">3. बैठक उपस्थिति एवं सामूहिक निर्णय</h3>
+            <p>
+              समूह की मासिक बैठकों में नियमित उपस्थिति और गोपनीय मतदान (Poll) के माध्यम से लिए गए निर्णय समूह की एकता और पारदर्शिता को बनाए रखते हैं।
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <h3 class="font-extrabold text-slate-900 dark:text-white">4. अवधि समाप्ति (Tenure) पर हिसाब</h3>
+            <p>
+              निर्धारित अवधि पूर्ण होने पर सभी सदस्यों का संचयी मूलधन, लाभांश/ब्याज वितरण और लेट-फीस पूल का हिसाब समूह की स्वीकृत नीति के अनुसार पारदर्शी ढंग से किया जाता है।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Input: Suggestions & Complaints Section -->
+    <section id="suggestions" class="max-w-5xl mx-auto px-4 pb-12 space-y-6">
+      <div class="bg-gradient-to-br from-teal-50 via-emerald-50/70 to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800/90 border border-teal-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="grid md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-5 space-y-2.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-white dark:bg-slate-800 px-3 py-1 rounded-full border border-teal-200 dark:border-slate-700 inline-block">
+              💬 सुझाव एवं शिकायत (Feedback)
+            </span>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+              ऐप या नियमों में क्या अपडेट होना चाहिए? अपना सुझाव या शिकायत दर्ज करें
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              पोर्टल को और बेहतर बनाने के लिए सदस्य व एडमिन अपने सुझाव, नए फीचर की माँग, किसी नियम में बदलाव का विचार या कोई शिकायत/समस्या यहाँ लिख सकते हैं।
+            </p>
+            <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 space-y-1">
+              <p class="font-bold text-slate-800 dark:text-slate-200">आप किन विषयों पर इनपुट दे सकते हैं:</p>
+              <p>• ऐप या पासबुक/ऑडिट में नया फीचर या सुधार</p>
+              <p>• बचत, लेट फीस, अवधि या अन्य नियम संबंधी सुझाव</p>
+              <p>• लॉगिन, रसीद, नोटिफिकेशन या हिसाब से जुड़ी शिकायत</p>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 text-xs">
+            <form id="userSuggestionForm" onsubmit="handleStaticSuggestionSubmit(event)" class="space-y-3">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="sug_name" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">आपका नाम *</label>
+                  <input type="text" id="sug_name" required placeholder="अपना नाम लिखें" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold outline-none focus:border-teal-600">
+                </div>
+                <div>
+                  <label for="sug_org" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">समूह ID (वैकल्पिक)</label>
+                  <input type="text" id="sug_org" placeholder="उदा. SHG_001" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold outline-none focus:border-teal-600">
+                </div>
+              </div>
+
+              <div>
+                <label for="sug_type" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">इनपुट का प्रकार *</label>
+                <select id="sug_type" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-bold outline-none focus:border-teal-600">
+                  <option value="ऐप अपडेट / नया फीचर सुझाव">ऐप अपडेट / नया फीचर सुझाव</option>
+                  <option value="नियम / गणना में सुधार का सुझाव">नियम / गणना में सुधार का सुझाव</option>
+                  <option value="शिकायत / समस्या रिपोर्ट">शिकायत / समस्या रिपोर्ट</option>
+                  <option value="अन्य सुझाव">अन्य सुझाव</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sug_message" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">आपका सुझाव या शिकायत विस्तार से लिखें *</label>
+                <textarea id="sug_message" rows="3" required placeholder="यहाँ लिखें कि ऐप में क्या अपडेट होना चाहिए, किस नियम में बदलाव चाहते हैं, या क्या शिकायत है..." class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:border-teal-600"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                <button type="submit" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-2.5 px-4 rounded-xl shadow transition">
+                  सुझाव / शिकायत दर्ज करें
+                </button>
+                <button type="button" onclick="copyLatestSuggestion()" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 transition">
+                  📋 टेक्स्ट कॉपी करें
+                </button>
+              </div>
+
+              <div id="sug_feedback_box" class="hidden p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 font-semibold text-[11px] leading-relaxed"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="max-w-5xl mx-auto px-4 pb-12 space-y-5">
+      <div class="text-center max-w-2xl mx-auto space-y-1.5">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">पोर्टल के उपयोग से जुड़ी सामान्य शंकाओं के समाधान</p>
+      </div>
+
+      <div class="space-y-3 max-w-3xl mx-auto text-xs sm:text-[13px]">
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm" open>
+          <summary class="font-extrabold text-slate-900 dark:text-white cursor-pointer">
+            सदस्य अपनी पासबुक कैसे देख सकते हैं?
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            ऊपर दिए गए <strong>"सदस्य पासबुक खोलें (Member Login)"</strong> बटन पर क्लिक करें, अपनी <strong>समूह ID</strong> और <strong>पासवर्ड</strong> दर्ज करें, और समूह के नियम पढ़कर <strong>OK</strong> दबाएँ। इसके बाद आपकी पूरी बचत और रसीद पासबुक खुल जाएगी।
+          </p>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <summary class="font-extrabold text-slate-900 dark:text-white cursor-pointer">
+            यदि सदस्य अपना पासवर्ड भूल जाए तो क्या करें?
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            सदस्य अपने समूह के एडमिन (अध्यक्ष/सचिव) से संपर्क कर सकते हैं। एडमिन पोर्टल के सदस्य विवरण से एक क्लिक में पासवर्ड रीसेट किया जा सकता है।
+          </p>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <summary class="font-extrabold text-slate-900 dark:text-white cursor-pointer">
+            क्या यह पोर्टल मोबाइल पर ऐप की तरह इंस्टॉल हो सकता है?
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            हाँ, यह एक प्रोग्रेसिव वेब ऐप (PWA) है। आप Google Chrome में वेबसाइट खोलकर ब्राउज़र मेनू से <strong>"Install App" / "Add to Home Screen"</strong> चुनकर इसे सीधे अपने फोन की होम स्क्रीन पर इंस्टॉल कर सकते हैं।
+          </p>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <summary class="font-extrabold text-slate-900 dark:text-white cursor-pointer">
+            UTR सबमिट करने के बाद पासबुक में कब अपडेट दिखता है?
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            UTR सबमिट करने के बाद अनुरोध समूह एडमिन के पास सत्यापन (Verification) के लिए जाता है। एडमिन द्वारा बैंक/UPI स्टेटमेंट से मिलान कर <strong>Approve</strong> करते ही आपकी पासबुक में प्रविष्टि जुड़ जाती है।
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Essential AdSense & Policy Navigation -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 text-xs">
+    <div class="max-w-5xl mx-auto px-4 py-10 grid sm:grid-cols-3 gap-8">
+      <div class="space-y-2">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-xl bg-teal-700 text-white flex items-center justify-center font-black text-xs">GSP</div>
+          <span class="font-extrabold text-sm text-white">ग्रामीण सेवा पोर्टल</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          गाँव के बचत समूहों और सामुदायिक समितियों के वित्तीय लेखांकन को सरल, डिजिटल और पारदर्शी बनाने का मंच।
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-extrabold text-white text-xs uppercase tracking-wider">पोर्टल लिंक</h3>
+        <ul class="space-y-1.5 text-[11px] text-slate-400">
+          <li><a href="index.html" class="hover:text-white transition">होमपेज (Home)</a></li>
+          <li><a href="member.html" class="hover:text-white transition">सदस्य पासबुक लॉगिन</a></li>
+          <li><a href="samuh.html" class="hover:text-white transition">समूह एडमिन लॉगिन</a></li>
+          <li><a href="#suggestions" class="hover:text-white transition">सुझाव व शिकायत</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-extrabold text-white text-xs uppercase tracking-wider">महत्वपूर्ण नीतियाँ (Policies)</h3>
+        <ul class="space-y-1.5 text-[11px] text-slate-400">
+          <li><a href="about.html" class="hover:text-white transition">हमारे बारे में (About Us)</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">संपर्क करें (Contact Us)</a></li>
+          <li><a href="privacy-policy.html" class="hover:text-white transition">गोपनीयता नीति (Privacy Policy)</a></li>
+          <li><a href="terms.html" class="hover:text-white transition">नियम एवं शर्तें (Terms & Conditions)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800 py-4 px-4 text-center text-[11px] text-slate-500">
+      © 2026 ग्रामीण सेवा पोर्टल (Gramin Seva Portal). सर्वाधिकार सुरक्षित।
+    </div>
+  </footer>
+
+  <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    let lastFormattedSuggestion = "";
+
+    function handleStaticSuggestionSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('sug_name').value.trim();
+      const orgId = document.getElementById('sug_org').value.trim() || "उल्लिखित नहीं";
+      const type = document.getElementById('sug_type').value;
+      const message = document.getElementById('sug_message').value.trim();
+      if (!name || !message) return;
+
+      const entry = {
+        name,
+        orgId,
+        type,
+        message,
+        time: new Date().toLocaleString('hi-IN')
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('gsp_static_suggestions') || '[]');
+        existing.unshift(entry);
+        localStorage.setItem('gsp_static_suggestions', JSON.stringify(existing.slice(0, 25)));
+      } catch (err) {}
+
+      lastFormattedSuggestion =
+        `प्रकार: ${type}\nनाम: ${name}\nसमूह ID: ${orgId}\nसमय: ${entry.time}\nविवरण: ${message}`;
+
+      const box = document.getElementById('sug_feedback_box');
+      if (box) {
+        box.innerHTML =
+          `✓ आपका इनपुट (<strong>${type}</strong>) इस ब्राउज़र में सुरक्षित कर लिया गया है। आप "टेक्स्ट कॉपी करें" दबाकर इसे आसानी से शेयर या सेव कर सकते हैं (जब आप इसे Google Sheet से जोड़ना चाहें तब बैकएंड से कनेक्ट कर सकते हैं)।`;
+        box.classList.remove('hidden');
+      }
+      document.getElementById('userSuggestionForm').reset();
+    }
+
+    function copyLatestSuggestion() {
+      let textToCopy = lastFormattedSuggestion;
+      if (!textToCopy) {
+        const name = document.getElementById('sug_name')?.value.trim() || "";
+        const orgId = document.getElementById('sug_org')?.value.trim() || "उल्लिखित नहीं";
+        const type = document.getElementById('sug_type')?.value || "";
+        const message = document.getElementById('sug_message')?.value.trim() || "";
+        if (message) {
+          textToCopy = `प्रकार: ${type}\nनाम: ${name || "उपयोगकर्ता"}\nसमूह ID: ${orgId}\nविवरण: ${message}`;
+        } else {
+          try {
+            const list = JSON.parse(localStorage.getItem('gsp_static_suggestions') || '[]');
+            if (list.length > 0) {
+              const latest = list[0];
+              textToCopy = `प्रकार: ${latest.type}\nनाम: ${latest.name}\nसमूह ID: ${latest.orgId}\nसमय: ${latest.time}\nविवरण: ${latest.message}`;
+            }
+          } catch (err) {}
+        }
+      }
+
+      if (!textToCopy) {
+        alert("पहले सुझाव या शिकायत का विवरण लिखें या दर्ज करें।");
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          alert("सुझाव/शिकायत का टेक्स्ट कॉपी हो गया है!");
+        }).catch(() => {});
+      }
+    }
+  </script>
+</body>
+</html>

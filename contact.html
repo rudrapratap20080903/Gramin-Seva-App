@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>संपर्क करें — ग्रामीण सेवा पोर्टल</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-full flex flex-col font-sans">
+  <header class="bg-gradient-to-r from-teal-800 via-teal-900 to-emerald-900 text-white p-4 shadow">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <a href="index.html" class="font-extrabold text-sm sm:text-base">← ग्रामीण सेवा पोर्टल (Home)</a>
+      <button onclick="toggleDark()" class="p-2 rounded-xl bg-white/10 text-xs">🌓</button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 flex-1 space-y-6 text-xs sm:text-sm leading-relaxed">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="space-y-1">
+        <h1 class="text-xl sm:text-2xl font-extrabold text-teal-800 dark:text-teal-300">संपर्क करें (Contact Us)</h1>
+        <p class="text-slate-600 dark:text-slate-400">
+          पोर्टल से जुड़ी सहायता, नए समूह पंजीकरण अनुरोध, सुझाव या किसी तकनीकी समस्या के लिए आप नीचे दिए गए माध्यमों से संपर्क कर सकते हैं।
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+          <span class="font-extrabold text-slate-900 dark:text-white block">👤 संचालक / संपर्क व्यक्ति</span>
+          <span class="text-slate-700 dark:text-slate-200 font-bold">Mohit Kumar</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+          <span class="font-extrabold text-slate-900 dark:text-white block">📞 मोबाइल / WhatsApp नंबर</span>
+          <a href="tel:+916265213420" class="text-teal-700 dark:text-teal-300 font-bold hover:underline">+91 6265213420</a>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+          <span class="font-extrabold text-slate-900 dark:text-white block">📧 सहायता ईमेल (Support Email)</span>
+          <a href="mailto:mohitkumarpatel06@gmail.com" class="text-teal-700 dark:text-teal-300 font-bold hover:underline break-all">mohitkumarpatel06@gmail.com</a>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+          <span class="font-extrabold text-slate-900 dark:text-white block">📍 पता (Address)</span>
+          <span class="text-slate-700 dark:text-slate-300">Village - Matrodih, Post - Khopli, Dist - Durg, Chhattisgarh, 491107</span>
+        </div>
+      </div>
+
+      <form onsubmit="handleContactSubmit(event)" class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <h2 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">सीधा संदेश भेजें</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">आपका नाम</label>
+            <input type="text" id="c_name" required placeholder="पूरा नाम लिखें" class="w-full p-3 rounded-2xl border bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white outline-none">
+          </div>
+          <div>
+            <label class="block font-bold mb-1">समूह ID / मोबाइल या ईमेल</label>
+            <input type="text" id="c_contact" required placeholder="उदा. SHG_001 या मोबाइल नंबर" class="w-full p-3 rounded-2xl border bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">संदेश / सुझाव</label>
+          <textarea id="c_msg" rows="4" required placeholder="अपना प्रश्न, पंजीकरण विवरण या सुझाव यहाँ लिखें..." class="w-full p-3 rounded-2xl border bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white outline-none"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-extrabold px-6 py-3 rounded-2xl shadow transition">
+            ईमेल से संदेश भेजें
+          </button>
+          <button type="button" onclick="sendContactWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-2xl shadow transition">
+            📲 WhatsApp पर भेजें
+          </button>
+        </div>
+        <p id="c_status" class="hidden text-xs font-bold text-emerald-700 dark:text-emerald-300 pt-1"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800">
+    <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-4">
+      <a href="index.html" class="hover:text-white">होमपेज</a>
+      <a href="about.html" class="hover:text-white">हमारे बारे में</a>
+      <a href="privacy-policy.html" class="hover:text-white">गोपनीयता नीति</a>
+      <a href="terms.html" class="hover:text-white">नियम एवं शर्तें</a>
+    </div>
+  </footer>
+
+  <script>
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+    function toggleDark() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('c_name').value.trim();
+      const contact = document.getElementById('c_contact').value.trim();
+      const msg = document.getElementById('c_msg').value.trim();
+      const statusEl = document.getElementById('c_status');
+      const mailHref = `mailto:mohitkumarpatel06@gmail.com?subject=${encodeURIComponent('Gramin Seva Portal Inquiry - ' + name)}&body=${encodeURIComponent('नाम: ' + name + '\nसंपर्क: ' + contact + '\n\nसंदेश:\n' + msg)}`;
+      statusEl.innerHTML = `आपका ईमेल संदेश तैयार है। यदि ईमेल ऐप अपने आप न खुले, तो <a href="${mailHref}" class="underline font-black">यहाँ क्लिक करें</a>।`;
+      statusEl.classList.remove('hidden');
+      window.location.href = mailHref;
+    }
+    function sendContactWhatsApp() {
+      const name = document.getElementById('c_name').value.trim() || "उपयोगकर्ता";
+      const contact = document.getElementById('c_contact').value.trim() || "N/A";
+      const msg = document.getElementById('c_msg').value.trim();
+      if (!msg) return alert("कृपया पहले संदेश लिखें!");
+      const waText = encodeURIComponent(`नमस्ते Mohit Kumar जी,\nग्रामीण सेवा पोर्टल से संपर्क:\n\nनाम: ${name}\nसंपर्क/समूह ID: ${contact}\nसंदेश: ${msg}`);
+      window.open(`https://api.whatsapp.com/send?phone=916265213420&text=${waText}`, '_blank');
+    }
+  </script>
+</body>
+</html>
